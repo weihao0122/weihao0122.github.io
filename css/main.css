@@ -169,15 +169,6 @@ section {
   position: relative;
 }
 
-.section-divider {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 4rem;
-  height: 2px;
-  background-color: var(--color-border-dark);
-}
 
 .section-title {
   font-size: var(--font-size-4xl);
@@ -261,15 +252,6 @@ section {
   padding-left: var(--spacing-8);
 }
 
-.timeline::before {
-  content: '';
-  position: absolute;
-  left: var(--spacing-8);
-  top: 0;
-  bottom: 0;
-  width: 2px;
-  background-color: var(--color-border-dark);
-}
 
 .timeline-item {
   position: relative;
@@ -650,6 +632,59 @@ section {
   color: var(--color-primary-dark);
 }
 
+/* Language Toggle */
+.language-toggle {
+  position: fixed;
+  top: var(--spacing-8);
+  right: var(--spacing-8);
+  z-index: var(--z-fixed);
+  display: flex;
+  gap: var(--spacing-1);
+  background-color: var(--color-bg-primary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-lg);
+  padding: var(--spacing-1);
+}
+
+.lang-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-2) var(--spacing-4);
+  background-color: transparent;
+  border: none;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-secondary);
+  min-width: 3rem;
+  position: relative;
+}
+
+.lang-btn:hover {
+  background-color: var(--color-bg-tertiary);
+  color: var(--color-text-primary);
+}
+
+.lang-btn.active {
+  background-color: var(--color-primary);
+  color: white;
+  box-shadow: var(--shadow-md);
+}
+
+.lang-btn.active:hover {
+  background-color: var(--color-primary-dark);
+}
+
+.lang-text {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+}
+
 /* Navigation */
 .bottom-navigation {
   position: fixed;
@@ -842,9 +877,6 @@ section {
     padding-left: var(--spacing-6);
   }
   
-  .timeline::before {
-    left: var(--spacing-6);
-  }
   
   .timeline-icon {
     left: -1.5rem;
@@ -893,6 +925,21 @@ section {
   .back-to-top i {
     width: 1.25rem;
     height: 1.25rem;
+  }
+  
+  .language-toggle {
+    top: var(--spacing-4);
+    right: var(--spacing-4);
+    padding: var(--spacing-1);
+  }
+  
+  .lang-btn {
+    padding: var(--spacing-1) var(--spacing-2);
+    min-width: 2.5rem;
+  }
+  
+  .lang-text {
+    font-size: var(--font-size-xs);
   }
 }
 

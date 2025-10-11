@@ -125,26 +125,26 @@ const PortfolioData = {
     {
       name: 'Alibaba Cloud Artificial Intelligence Assistant Engineer Certification',
       issuer: 'Alibaba Cloud',
-      date: '2022',
+      date: '2024',
       description: 'Artificial Intelligence Technology Certification'
     },
     {
       name: 'National Computer Rank Examination Level 4 Certificate',
       issuer: 'Ministry of Education of China',
-      date: '2022',
+      date: '2023',
       description: 'Database Engineer Certification'
     },
     {
       name: 'First Prize in the 14th National College Mathematics Competition',
       issuer: 'Chinese Mathematical Society',
-      date: '2021',
-      description: 'Award for outstanding performance in mathematics competition'
+      date: '2023',
+      description: 'First Prize in mathematics competition'
     },
     {
       name: 'Third-class Scholarship',
       issuer: 'Heilongjiang University',
       date: '2020-2021 & 2021-2022 Academic Years',
-      description: 'Award for academic achievement'
+      description: 'Academic Excellence Scholarship'
     }
   ],
 

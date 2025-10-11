@@ -6,8 +6,10 @@
 class PortfolioApp {
   constructor() {
     this.config = window.PortfolioData;
+    this.configZH = window.PortfolioDataZH;
     this.modules = {};
     this.isInitialized = false;
+    this.currentLanguage = 'en'; // 默认英文
   }
 
   /**
@@ -20,6 +22,9 @@ class PortfolioApp {
         await this.waitForDOM();
       }
 
+      // Load language preference
+      this.loadLanguagePreference();
+
       // Initialize modules
       await this.initializeModules();
 
@@ -31,6 +36,9 @@ class PortfolioApp {
 
       // Setup event listeners
       this.setupEventListeners();
+
+      // Update language buttons after everything is set up
+      this.updateLanguageButtons();
 
       this.isInitialized = true;
       console.log('Portfolio application initialized successfully');
@@ -139,7 +147,7 @@ class PortfolioApp {
    * Render hero section
    */
   renderHeroSection() {
-    const { personal } = this.config;
+    const { personal } = this.getCurrentConfig();
     return `
       <section class="hero-section">
         <div class="container">
@@ -159,12 +167,11 @@ class PortfolioApp {
    * Render about section
    */
   renderAboutSection() {
-    const { about } = this.config;
+    const { about } = this.getCurrentConfig();
     return `
       <section class="about-section">
         <div class="container">
-          <div class="section-divider"></div>
-          <h2 class="section-title">About</h2>
+          <h2 class="section-title">${this.getText('about')}</h2>
           <div class="about-content">
             ${about.paragraphs.map(paragraph => `<p>${paragraph}</p>`).join('')}
           </div>
@@ -177,12 +184,11 @@ class PortfolioApp {
    * Render education section
    */
   renderEducationSection() {
-    const { education } = this.config;
+    const { education } = this.getCurrentConfig();
     return `
       <section class="education-section">
         <div class="container">
-          <div class="section-divider"></div>
-          <h2 class="section-title">Education</h2>
+          <h2 class="section-title">${this.getText('education')}</h2>
           <div class="timeline">
             ${education.map(edu => this.renderEducationItem(edu)).join('')}
           </div>
@@ -221,12 +227,11 @@ class PortfolioApp {
    * Render experience section
    */
   renderExperienceSection() {
-    const { experience } = this.config;
+    const { experience } = this.getCurrentConfig();
     return `
       <section class="experience-section">
         <div class="container">
-          <div class="section-divider"></div>
-          <h2 class="section-title">Experience</h2>
+          <h2 class="section-title">${this.getText('experience')}</h2>
           <div class="timeline">
             ${experience.map(exp => this.renderExperienceItem(exp)).join('')}
           </div>
@@ -270,13 +275,12 @@ class PortfolioApp {
    * Render projects section
    */
   renderProjectsSection() {
-    const { projects } = this.config;
+    const { projects } = this.getCurrentConfig();
     return `
       <section class="projects-section">
         <div class="container">
-          <div class="section-divider"></div>
-          <h2 class="section-title">Projects</h2>
-          <p class="section-subtitle">I've worked on a variety of projects, from simple websites to complex web applications. Here are a few of my favorites.</p>
+          <h2 class="section-title">${this.getText('projects')}</h2>
+          <p class="section-subtitle">${this.getText('projects_subtitle')}</p>
           <div class="timeline">
             ${projects.map((project, index) => this.renderProjectItem(project, index)).join('')}
           </div>
@@ -301,7 +305,7 @@ class PortfolioApp {
               <div class="timeline-header">
                 <div class="timeline-info">
                   <h3>${project.title}</h3>
-                  <p class="institution">${project.role} - ${index === 0 ? 'Full-Stack Web Application' : 'AI-Powered Automation Tool'}</p>
+                  <p class="institution">${project.role} - ${index === 0 ? this.getText('full_stack_app') : this.getText('ai_tool')}</p>
                 </div>
                 <div class="project-meta">
                   <span class="timeline-period">${project.period}</span>
@@ -323,13 +327,12 @@ class PortfolioApp {
    * Render skills section
    */
   renderSkillsSection() {
-    const { skills } = this.config;
+    const { skills } = this.getCurrentConfig();
     return `
       <section class="skills-section">
         <div class="container">
-          <div class="section-divider"></div>
-          <h2 class="section-title">Tech Stack</h2>
-          <p class="section-subtitle">Technologies and tools I work with to build innovative solutions.</p>
+          <h2 class="section-title">${this.getText('tech_stack')}</h2>
+          <p class="section-subtitle">${this.getText('tech_stack_subtitle')}</p>
           <div class="skills-grid">
             ${Object.entries(skills).map(([category, skillList]) => this.renderSkillCategory(category, skillList)).join('')}
           </div>
@@ -370,13 +373,12 @@ class PortfolioApp {
    * Render certificates section
    */
   renderCertificatesSection() {
-    const { certificates } = this.config;
+    const { certificates } = this.getCurrentConfig();
     return `
       <section class="certificates-section">
         <div class="container">
-          <div class="section-divider"></div>
-          <h2 class="section-title">Certificates & Awards</h2>
-          <p class="section-subtitle">Recognition and achievements throughout my academic and professional journey.</p>
+          <h2 class="section-title">${this.getText('certificates')}</h2>
+          <p class="section-subtitle">${this.getText('certificates_subtitle')}</p>
           <div class="certificates-grid">
             ${certificates.map(cert => this.renderCertificateItem(cert)).join('')}
           </div>
@@ -408,13 +410,12 @@ class PortfolioApp {
    * Render languages section
    */
   renderLanguagesSection() {
-    const { languages } = this.config;
+    const { languages } = this.getCurrentConfig();
     return `
       <section class="languages-section">
         <div class="container">
-          <div class="section-divider"></div>
-          <h2 class="section-title">Languages</h2>
-          <p class="section-subtitle">Communication skills across different languages and cultures.</p>
+          <h2 class="section-title">${this.getText('languages')}</h2>
+          <p class="section-subtitle">${this.getText('languages_subtitle')}</p>
           <div class="languages-grid">
             ${languages.map(lang => this.renderLanguageItem(lang)).join('')}
           </div>
@@ -439,17 +440,16 @@ class PortfolioApp {
    * Render contact section
    */
   renderContactSection() {
-    const { social } = this.config;
+    const { social } = this.getCurrentConfig();
     return `
       <section class="contact-section">
         <div class="container">
-          <div class="section-divider"></div>
           <div class="contact-content">
-            <h2 class="section-title">Get in Touch</h2>
+            <h2 class="section-title">${this.getText('contact')}</h2>
             <p class="contact-text">
-              Want to chat? Feel free to reach out via 
-              <a href="${social.linkedin}" target="_blank" class="contact-link">LinkedIn</a> 
-              and I'll respond whenever I can.
+              ${this.getText('contact_text')} 
+              <a href="${social.linkedin}" target="_blank" class="contact-link">${this.getText('contact_link')}</a> 
+              ${this.getText('contact_end')}
             </p>
           </div>
         </div>
@@ -461,7 +461,7 @@ class PortfolioApp {
    * Render navigation
    */
   renderNavigation() {
-    const { social } = this.config;
+    const { social } = this.getCurrentConfig();
     return `
       <nav class="bottom-navigation">
         <div class="nav-container">
@@ -491,8 +491,127 @@ class PortfolioApp {
    * Setup event listeners
    */
   setupEventListeners() {
+    // Language toggle event listeners
+    const langEnBtn = document.getElementById('lang-en');
+    const langZhBtn = document.getElementById('lang-zh');
+    
+    if (langEnBtn) {
+      langEnBtn.addEventListener('click', () => {
+        this.setLanguage('en');
+      });
+    }
+    
+    if (langZhBtn) {
+      langZhBtn.addEventListener('click', () => {
+        this.setLanguage('zh');
+      });
+    }
+    
     // Global event listeners will be handled by individual modules
     console.log('Event listeners setup completed');
+  }
+
+  /**
+   * Set language directly
+   */
+  setLanguage(language) {
+    if (language !== this.currentLanguage) {
+      this.currentLanguage = language;
+      this.updateLanguageButtons();
+      this.render();
+      this.initializeIconsAfterRender();
+      
+      // Save language preference to localStorage
+      localStorage.setItem('portfolio-language', this.currentLanguage);
+      
+      console.log(`Language switched to: ${this.currentLanguage}`);
+    }
+  }
+
+  /**
+   * Update language button states
+   */
+  updateLanguageButtons() {
+    const langEnBtn = document.getElementById('lang-en');
+    const langZhBtn = document.getElementById('lang-zh');
+    
+    if (langEnBtn && langZhBtn) {
+      // Remove active class from both buttons
+      langEnBtn.classList.remove('active');
+      langZhBtn.classList.remove('active');
+      
+      // Add active class to current language button
+      if (this.currentLanguage === 'en') {
+        langEnBtn.classList.add('active');
+      } else {
+        langZhBtn.classList.add('active');
+      }
+    }
+  }
+
+  /**
+   * Get current configuration based on language
+   */
+  getCurrentConfig() {
+    return this.currentLanguage === 'zh' ? this.configZH : this.config;
+  }
+
+  /**
+   * Load language preference from localStorage
+   */
+  loadLanguagePreference() {
+    const savedLanguage = localStorage.getItem('portfolio-language');
+    if (savedLanguage && (savedLanguage === 'en' || savedLanguage === 'zh')) {
+      this.currentLanguage = savedLanguage;
+    }
+  }
+
+  /**
+   * Get translated text based on current language
+   */
+  getText(key) {
+    const translations = {
+      en: {
+        'about': 'About',
+        'education': 'Education',
+        'experience': 'Experience',
+        'projects': 'Projects',
+        'projects_subtitle': 'I\'ve worked on a variety of projects, from simple websites to complex web applications. Here are a few of my favorites.',
+        'tech_stack': 'Tech Stack',
+        'tech_stack_subtitle': 'Technologies and tools I work with to build innovative solutions.',
+        'certificates': 'Certificates & Awards',
+        'certificates_subtitle': 'Recognition and achievements throughout my academic and professional journey.',
+        'languages': 'Languages',
+        'languages_subtitle': 'Communication skills across different languages and cultures.',
+        'contact': 'Get in Touch',
+        'contact_text': 'Want to chat? Feel free to reach out via',
+        'contact_link': 'LinkedIn',
+        'contact_end': 'and I\'ll respond whenever I can.',
+        'full_stack_app': 'Full-Stack Web Application',
+        'ai_tool': 'AI-Powered Automation Tool'
+      },
+      zh: {
+        'about': '关于我',
+        'education': '教育背景',
+        'experience': '工作经历',
+        'projects': '项目经验',
+        'projects_subtitle': '我参与过各种项目，从简单的网站到复杂的Web应用程序。以下是我最喜欢的一些项目。',
+        'tech_stack': '技术栈',
+        'tech_stack_subtitle': '我用来构建创新解决方案的技术和工具。',
+        'certificates': '证书与奖项',
+        'certificates_subtitle': '我在学术和职业生涯中获得的认可和成就。',
+        'languages': '语言能力',
+        'languages_subtitle': '跨不同语言和文化的沟通技能。',
+        'contact': '联系我',
+        'contact_text': '想要与我联系吗？欢迎通过',
+        'contact_link': 'LinkedIn',
+        'contact_end': '联系我，我会尽快回复。',
+        'full_stack_app': '全栈Web应用程序',
+        'ai_tool': 'AI驱动的自动化工具'
+      }
+    };
+    
+    return translations[this.currentLanguage][key] || key;
   }
 }
 
