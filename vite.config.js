@@ -4,7 +4,7 @@ import { resolve } from 'path'
 
 export default defineConfig({
   plugins: [vue()],
-  base: '/weihao0122.github.io/',
+  base: '/',
   resolve: {
     alias: {
       '@': resolve(__dirname, 'src'),
