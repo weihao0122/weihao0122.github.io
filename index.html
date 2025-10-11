@@ -1,18 +1,208 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Ken - Personal Website</title>
-    <meta name="description" content="Ken - Graduate Student, MSc in Information Technology Management" />
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ken - Graduate Student | Full-Stack Developer</title>
+    <meta name="description" content="A passionate graduate student with expertise in full-stack development and system design. Recently graduated with MSc in Information Technology Management from Hong Kong Baptist University.">
+    
+    <!-- Preconnect to external domains -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    <script type="module" crossorigin src="/assets/index-CYHL_Re2.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-DTqNFcG_.css">
-  </head>
-  <body>
-    <div id="app"></div>
-  </body>
+    <link rel="preconnect" href="https://unpkg.com">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js" onload="console.log('Lucide loaded'); lucide.createIcons();" onerror="console.error('Failed to load Lucide')"></script>
+    
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="./css/main.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👨‍💻</text></svg>">
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="Ken - Graduate Student | Full-Stack Developer">
+    <meta property="og:description" content="A passionate graduate student with expertise in full-stack development and system design.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://weihao0122.github.io">
+    
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Ken - Graduate Student | Full-Stack Developer">
+    <meta name="twitter:description" content="A passionate graduate student with expertise in full-stack development and system design.">
+    
+    <!-- Theme Color -->
+    <meta name="theme-color" content="#2563eb">
+    
+    <!-- Apple Touch Icon -->
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👨‍💻</text></svg>">
+    
+</head>
+<body>
+    <!-- Main Application Container -->
+    <div id="app">
+        <div style="padding: 20px; text-align: center;">
+            <h1>Loading...</h1>
+            <p>Please wait while the application loads...</p>
+            <p style="font-size: 12px; color: #666; margin-top: 20px;">
+                If this page doesn't load, please check the browser console for errors.
+            </p>
+        </div>
+    </div>
+    
+    <!-- Fallback content in case JavaScript fails -->
+    <noscript>
+        <div style="padding: 20px; text-align: center; background: #f0f0f0; margin: 20px; border-radius: 8px;">
+            <h1>JavaScript Required</h1>
+            <p>This portfolio website requires JavaScript to function properly.</p>
+            <p>Please enable JavaScript in your browser and refresh the page.</p>
+        </div>
+    </noscript>
+    
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="loading-overlay" style="display: none;">
+        <div class="loading-spinner">
+            <div class="spinner"></div>
+            <p>Loading...</p>
+        </div>
+    </div>
+    
+    <!-- Scripts -->
+    <!-- Data Configuration -->
+    <script src="./config/data.js"></script>
+    
+    <!-- Core Modules -->
+    <script src="./js/ui.js"></script>
+    <script src="./js/animations.js"></script>
+    <script src="./js/interactions.js"></script>
+    <script src="./js/navigation.js"></script>
+    <script src="./js/core.js"></script>
+    
+    <!-- Initialize Application -->
+    <script>
+        // Debug information
+        console.log('🔍 Debug: Script loading...');
+        console.log('🔍 Debug: PortfolioData available:', typeof PortfolioData !== 'undefined');
+        console.log('🔍 Debug: PortfolioApp available:', typeof PortfolioApp !== 'undefined');
+        console.log('🔍 Debug: lucide available:', typeof lucide !== 'undefined');
+        
+        // Initialize application after all scripts load
+        window.addEventListener('load', function() {
+            console.log('🚀 Starting application initialization...');
+            
+            // Add a delay to ensure all scripts are fully loaded
+            setTimeout(function() {
+                try {
+                    // Check if all required modules are loaded
+                    if (typeof PortfolioData === 'undefined') {
+                        console.error('❌ PortfolioData not found');
+                        document.getElementById('app').innerHTML = `
+                            <div style="padding: 20px; text-align: center; color: red;">
+                                <h1>Error</h1>
+                                <p>PortfolioData module not found. Please check if config/data.js is loaded.</p>
+                            </div>
+                        `;
+                        return;
+                    }
+                    
+                    if (typeof PortfolioApp === 'undefined') {
+                        console.error('❌ PortfolioApp not found');
+                        document.getElementById('app').innerHTML = `
+                            <div style="padding: 20px; text-align: center; color: red;">
+                                <h1>Error</h1>
+                                <p>PortfolioApp module not found. Please check if js/core.js is loaded.</p>
+                            </div>
+                        `;
+                        return;
+                    }
+                    
+                    // Initialize application
+                    console.log('🔧 Creating PortfolioApp instance...');
+                    window.portfolioApp = new PortfolioApp();
+                    
+                    console.log('🔧 Initializing PortfolioApp...');
+                    window.portfolioApp.init();
+                    
+                    console.log('✅ Application initialized successfully');
+                    
+                    // Initialize icons after content is rendered
+                    setTimeout(() => {
+                        if (typeof lucide !== 'undefined') {
+                            lucide.createIcons();
+                            console.log('✅ Icons initialized after render');
+                        } else {
+                            console.warn('⚠️ Lucide not available for icon initialization');
+                        }
+                        
+                        // Ensure page is visible
+                        document.body.style.opacity = '1';
+                        console.log('✅ Page visibility ensured');
+                        
+                        // Remove any external link icons
+                        const externalIcons = document.querySelectorAll('[data-lucide="external-link"], .external-icon');
+                        externalIcons.forEach(icon => icon.remove());
+                        console.log('✅ External link icons removed');
+                        
+                        // Set up observer to remove any future external link icons
+                        const observer = new MutationObserver(function(mutations) {
+                            mutations.forEach(function(mutation) {
+                                mutation.addedNodes.forEach(function(node) {
+                                    if (node.nodeType === 1) { // Element node
+                                        // Check if the added node is an external link icon
+                                        if (node.getAttribute && (node.getAttribute('data-lucide') === 'external-link' || node.classList.contains('external-icon'))) {
+                                            node.remove();
+                                            console.log('✅ Removed dynamically added external link icon');
+                                        }
+                                        // Check for external link icons in child nodes
+                                        const childIcons = node.querySelectorAll && node.querySelectorAll('[data-lucide="external-link"], .external-icon');
+                                        if (childIcons) {
+                                            childIcons.forEach(icon => {
+                                                icon.remove();
+                                                console.log('✅ Removed child external link icon');
+                                            });
+                                        }
+                                    }
+                                });
+                            });
+                        });
+                        
+                        observer.observe(document.body, {
+                            childList: true,
+                            subtree: true
+                        });
+                        console.log('✅ External link icon observer set up');
+                    }, 200);
+                    
+                } catch (error) {
+                    console.error('❌ Application initialization failed:', error);
+                    console.error('Error details:', error);
+                    
+                    // Show error message
+                    const appElement = document.getElementById('app');
+                    if (appElement) {
+                        appElement.innerHTML = `
+                            <div style="padding: 20px; text-align: center; color: red;">
+                                <h1>Error</h1>
+                                <p>Failed to initialize application: ${error.message}</p>
+                                <p>Please check the browser console for more details.</p>
+                            </div>
+                        `;
+                    }
+                }
+            }, 100); // Small delay to ensure all scripts are loaded
+        });
+    </script>
+    
+    
+    <!-- Analytics (Optional) -->
+    <script>
+        // Google Analytics or other analytics code can go here
+        // Example:
+        // gtag('config', 'GA_MEASUREMENT_ID');
+    </script>
+</body>
+</html>
 </html>
